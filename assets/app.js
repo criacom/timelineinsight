@@ -987,7 +987,7 @@ function about() {
 <p><b>CRIAtividade &amp; COMportamento</b> é o grupo de pesquisa coordenado por Yulla Christoffersen Knaus e Hernando Borges Neves Filho no Departamento de Psicologia Geral e Análise do Comportamento da UEL. Nasceu na USP (2011–2014), passou por Belém e Fortaleza (2014–2020) e está na UEL desde 2021.</p>
 <p><a href="${CONFIG.hub}">Ver todos os microjogos do CRIACOM ↗</a></p></div>
 <div class="card panel"><div class="kick">Seu progresso</div><p>Pontos, fichas lidas, desafios e figurinhas ficam salvos só neste navegador.</p><p class="vt" style="font-size:22px">${pad(S.pts, 4)} pts · ${nSeen()}/${NST} estudos · ${Object.keys(S.ach).length}/${ACH.length} conquistas</p><button class="btn" id="btnReset">Apagar progresso</button></div>
-<div class="card panel"><div class="kick">Créditos</div><p style="font-size:14px">Boatacon: mascote do CRIACOM. Fontes: Press Start 2P e VT323 (SIL Open Font License). Dados: Tabela 1 e Figura 4 da versão final do manuscrito e base de auditoria das ${NST} fontes, atualizada em ${esc(DATA.updated || '')}. Os esquemas das tarefas foram desenhados para este microjogo. Nos cartões da linha do tempo, as imagens do prólogo e das eras I, III e IV vêm de Köhler (1917/1925), Epstein et al. (1984), Neves Filho et al. (2015, Figura 2) e de uma captura de tela do Portal 2 (Valve, 2011), com o crédito sobre cada imagem. ${ST.some(s => s.media.length) ? 'As figuras e fotos dos artigos aparecem com a fonte e a licença indicadas em cada imagem.' : 'As figuras dos artigos ainda não foram incluídas.'} Os PDFs do acervo de pesquisa não são distribuídos: os links levam ao DOI, ao repositório ou à revista.</p></div></div>`;
+<div class="card panel"><div class="kick">Créditos</div><p style="font-size:14px">Boatacon: mascote do CRIACOM. Fontes: Press Start 2P e VT323 (SIL Open Font License). Dados: Tabela 1 e Figura 4 da versão final do manuscrito e base de auditoria das ${NST} fontes, atualizada em ${esc(DATA.updated || '')}. Os esquemas das tarefas foram desenhados para este microjogo. Nos cartões da linha do tempo, as imagens do prólogo e das eras I a IV vêm de Köhler (1917/1925), Epstein et al. (1984), uma foto de Carvalho Neto e Delage no laboratório da UFPA, com a caixa experimental da dissertação de Delage (2006), Neves Filho et al. (2015, Figura 2) e uma captura de tela do Portal 2 (Valve, 2011), com o crédito sobre cada imagem. ${ST.some(s => s.media.length) ? 'As figuras e fotos dos artigos aparecem com a fonte e a licença indicadas em cada imagem.' : 'As figuras dos artigos ainda não foram incluídas.'} Os PDFs do acervo de pesquisa não são distribuídos: os links levam ao DOI, ao repositório ou à revista.</p></div></div>`;
 }
 
 /* ====================== figuras dos palcos ======================
@@ -1480,10 +1480,11 @@ const ERA_ART = {
     + vs('bola', 68, 62, 1.6) + vs('abelha', 52, 61.4, 1.2) + seta(8, 38, 58.8)
     + vs('flor', 10, 62, 1.4) + vs('flor', 17, 62, 1.1) + vs('brilho', 82, 28, 1),
 };
-/* fotografias e figuras dos estudos no lugar dos desenhos (prólogo e eras I, III e IV) */
+/* fotografias e figuras dos estudos no lugar dos desenhos (prólogo e eras I a IV) */
 const ERA_FOTO = {
   pro: { fit: 'contain', mat: '#1b1b1e', alt: 'Chimpanzé sobre três caixas empilhadas alcança uma fruta pendurada; outro chimpanzé observa sentado.', cred: 'Köhler (1917/1925)' },
   e1: { fit: 'contain', mat: '#2a2a2c', alt: 'Quatro quadros de um pombo que empurra uma caixa até sob uma banana suspensa, sobe na caixa e bica a banana.', cred: 'Epstein et al. (1984)' },
+  e2: { fit: 'cover', mat: '#222226', alt: 'Carvalho Neto (à esquerda) e Delage (à direita) no laboratório da UFPA, com a caixa experimental usada na dissertação de Delage (2006).', cred: 'Carvalho Neto e Delage, UFPA' },
   e3: { fit: 'contain', mat: '#ffffff', alt: 'Quatro quadros da solução de cavar e escalar por um rato, de 00m01s a 01m23s.', cred: 'Neves Filho et al. (2015), Figura 2' },
   e4: { fit: 'cover', mat: '#3a3a3a', alt: 'Captura de tela do Portal 2: um cubo redireciona o laser até o receptor.', cred: 'Portal 2 (Valve, 2011)' },
 };
