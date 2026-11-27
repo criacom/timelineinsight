@@ -1,0 +1,40 @@
+MICROJOGO CRIACOM VOL. 14 · INSIGHT E RECOMBINAÇÃO DE REPERTÓRIOS
+
+Endereço indicado no manuscrito (Material Suplementar 1): https://criacom.github.io/timelineinsight/
+
+Estrutura da pasta (publique a pasta inteira no GitHub Pages):
+
+  index.html          estrutura da página (sem estilos nem scripts embutidos)
+  assets/estilo.css   folha de estilo
+  assets/fontes.css   fontes Press Start 2P e VT323 (SIL Open Font License)
+  assets/app.js       lógica da interface, minijogos dos 11 procedimentos, modos bônus e ilustrações vetoriais
+  assets/dados.js     dados das 42 publicações (Tabela 1 e Figura 4 da versão final do manuscrito e base de auditoria)
+  assets/sprites.js   poses do Boatacon
+  assets/icone.png    ícone da aba
+  assets/esp/         medalhões das espécies (JPG, 200 × 200), feitos com as mesmas figuras
+  assets/LICENCA-NOTO-EMOJI.txt  licença das figuras adaptadas do Noto Emoji
+  assets/eras/        imagens dos cartões do prólogo e das eras I, III e IV: Köhler (1917/1925),
+                      Epstein et al. (1984), Neves Filho et al. (2015, Figura 2) e captura de tela do
+                      Portal 2 (Valve, 2011); conferir os direitos de reprodução antes de publicar
+  img/                figuras dos artigos, miniaturas (img/t/) e lista editável (figuras.js)
+
+Os textos e as referências da aba "Pré-história" (36 momentos, 1898–1984: 25 estudos empíricos e 11 marcos conceituais) foram organizados
+a partir da introdução de Neves Filho (2015) e da introdução da versão final do manuscrito e ficam em assets/app.js, no bloco "modo bônus: pré-história (dados)".
+O modo bônus "Köhler em Tenerife" (96 registros de 9 chimpanzés) segue a reconstrução cronológica
+de Delage (2006, Anexo I) e fica no bloco "modo bônus: Köhler em Tenerife (dados)".
+
+As figuras de animais e de vários objetos foram adaptadas do Noto Emoji (Google, licença Apache 2.0;
+texto da licença e lista de alterações em assets/LICENCA-NOTO-EMOJI.txt). Ficam no bloco "figuras dos
+palcos" de assets/app.js. Cada figura ocupa a mesma caixa usada pela lógica dos jogos, de modo que trocar
+um desenho não altera as regras de colisão e alcance.
+
+Versão final do manuscrito: o corpus tem 42 publicações. Santos (2017) saiu, por relatar a mesma
+investigação de Borges et al. (2020); links antigos para #estudo-22 abrem Borges et al. (2020).
+Os estudos mantêm o número interno de antes (usado em #estudo-N, no progresso salvo e nos nomes
+das figuras em img/), mas o site exibe a numeração de 1 a 42. A partir de Araújo et al. (2019),
+o número interno é uma unidade maior que o exibido.
+
+Para corrigir um texto ou valor de um estudo, edite a base e regenere dados.js;
+para trocar figuras, siga img/LEIA-ME.txt.
+O progresso de cada visitante (fichas lidas, minijogos resolvidos, pontos) fica salvo apenas no navegador dele.
+Os minijogos funcionam com mouse e com toque; cada procedimento tem dois treinos e um teste.

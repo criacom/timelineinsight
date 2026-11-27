@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insight e recombinação de repertórios · Microjogo CRIACOM Vol. 14</title>
-<meta name="description" content="Linha do tempo interativa dos 43 estudos experimentais sobre insight e recombinação de repertórios (1983–2026). Microjogo CRIACOM Vol. 14 e material suplementar de Roque et al.">
+<meta name="description" content="Linha do tempo interativa das 42 publicações experimentais sobre insight e recombinação de repertórios (1983–2026). Microjogo CRIACOM Vol. 14 e material suplementar de Roque et al.">
 <link rel="icon" href="assets/icone.png">
 <link rel="stylesheet" href="assets/fontes.css">
 <link rel="stylesheet" href="assets/estilo.css">
@@ -18,10 +18,10 @@
       <div class="top"><span>CRIACOM · MICROJOGOS</span><span class="vol">VOL. 14</span></div>
       <h1>INSIGHT</h1>
       <div class="sub">E RECOMBINAÇÃO DE REPERTÓRIOS, 1983–2026</div>
-      <p class="desc">Acompanhe o Boatacon pelos 43 estudos experimentais sobre insight e recombinação de repertórios publicados entre 1983 e 2026. Cada ficha lida soma pontos, libera figurinhas e gera uma anotação no caderno de pesquisa.</p>
+      <p class="desc">Acompanhe o Boatacon pelos 42 estudos experimentais sobre insight e recombinação de repertórios publicados entre 1983 e 2026. Cada ficha lida soma pontos, libera figurinhas e gera uma anotação no caderno de pesquisa.</p>
       <div class="band" aria-hidden="true"></div>
       <img class="boat" id="coverBoat" alt="Boatacon, o mascote do CRIACOM, aponta para o botão de começar">
-      <div class="meta">43 ESTUDOS · 6 ESPÉCIES<br><span id="coverN">490</span> SUJEITOS NA TABELA 1</div>
+      <div class="meta">42 ESTUDOS · 6 ESPÉCIES<br><span id="coverN">484</span> SUJEITOS NA TABELA 1</div>
     </div>
     <div class="side">
       <div class="px">1 JOGADOR<br>TECLADO, MOUSE OU TOQUE</div>
@@ -42,20 +42,18 @@
   <div class="row">
     <a class="logo" id="hubLogo" href="#" title="Catálogo dos microjogos do CRIACOM"><img src="assets/icone.png" alt=""><span>CRIACOM<b>MICROJOGO VOL. 14</b></span></a>
     <nav aria-label="Telas">
-      <button class="navb" data-go="jornada">Jornada</button>
-      <button class="navb" data-go="panorama">Panorama</button>
-      <button class="navb" data-go="aparatos">Aparatos</button>
+      <button class="navb" data-go="jornada">Linha do tempo</button>
+      <button class="navb" data-go="prehistoria">Pré-história</button>
+      <button class="navb" data-go="procedimentos">Procedimentos</button>
+      <button class="navb" data-go="panorama">Dados</button>
       <button class="navb" data-go="tabela">Tabela 1</button>
-      <button class="navb" data-go="desafios">Desafios</button>
-      <button class="navb" data-go="caderno">Caderno<span class="ct" id="ctNote">0</span></button>
-      <button class="navb" data-go="album">Álbum<span class="ct" id="ctAlb">0</span></button>
-      <button class="navb" data-go="conquistas">Conquistas<span class="ct" id="ctAch">0</span></button>
-      <button class="navb" data-go="refs">Referências</button>
+      <button class="navb" data-go="bonus">Bônus</button>
+      <button class="navb" data-go="progresso">Progresso</button>
       <button class="navb" data-go="sobre">Sobre</button>
     </nav>
     <div class="score" aria-live="polite">
       <div><span class="lbl">PONTOS</span><span id="pts">0000</span></div>
-      <div><span class="lbl">ESTUDOS</span><span id="prog">0/43</span></div>
+      <div><span class="lbl">ESTUDOS</span><span id="prog">0/42</span></div>
       <div><span class="lbl">NÍVEL</span><span class="rank" id="rank">Calouro(a)</span></div>
     </div>
     <button class="icon" id="btnSound" aria-pressed="true" title="Som">♪ ON</button>
@@ -92,8 +90,10 @@
     </div>
   </div>
   <section id="pans" aria-labelledby="pansT">
-    <div class="pansh"><div><div class="kick">Panoramas gerais</div><h2 id="pansT">Síntese da revisão por tema</h2></div><p>Cada painel dá acesso à aba correspondente, com os dados completos.</p></div>
-    <div id="pgrid"></div>
+    <div class="pansh"><div><div class="kick">Procedimentos</div><h2 id="pansT">Resolva você mesmo</h2></div><p>Arraste os materiais. Dois treinos e um teste em cada tarefa.</p></div>
+    <div class="procgrid" id="pgrid"></div>
+    <div class="pansh u-mt"><div><div class="kick">Dados</div><h2>A revisão em números</h2></div></div>
+    <div id="pnums" class="pnums2"></div>
   </section>
 </section>
 
@@ -112,27 +112,31 @@
     <div class="card panel"><h3>Sujeitos por espécie</h3><p class="cap">Soma do N da Tabela 1. Não é o número de indivíduos únicos: alguns animais aparecem em mais de um estudo.</p><div class="chart" id="chSpN"></div></div>
   </div>
   <div class="grid2">
-    <div class="card panel"><h3>Estudos por tarefa</h3><p class="cap">Deslocamento de caixa é o procedimento mais usado; uso de ferramenta (1983) e remoção de obstáculo (1993) são suas variações.</p><div class="chart" id="chTask"></div></div>
-    <div class="card panel"><h3>Brasil na linha do tempo</h3><p class="cap">Cada quadrado é um estudo, em ordem cronológica. Amarelo: autoria brasileira.</p>
+    <div class="card panel"><h3>Estudos por tarefa</h3><p class="cap">Deslocamento de caixa é o procedimento mais usado. Na Tabela 2 do artigo, uso de ferramenta, remoção de obstáculo e metaferramentas entram em Outras tarefas, com os demais arranjos de um estudo só.</p><div class="chart" id="chTask"></div></div>
+    <div class="card panel"><h3>Brasil na linha do tempo</h3><p class="cap">Cada quadrado é um estudo, em ordem cronológica. Amarelo: participação institucional brasileira (ao menos um autor afiliado a instituição brasileira ou defesa no Brasil).</p>
       <div class="brstrip" id="brStrip"></div><div id="brTxt" class="vt brtxt"></div></div>
   </div>
   <div class="card panel u-mb">
-    <h3>Os <span id="mosN">490</span> sujeitos, um a um</h3>
+    <h3>Resolução na primeira exposição e depois</h3>
+    <p class="cap">Figura 4 do manuscrito. Entram os sujeitos que receberam o treino de todos os repertórios pré-requisito e chegaram ao teste, em 37 das 42 publicações. A primeira exposição é o primeiro teste elegível após o treino; depois inclui reexposição, retreino ou ajuda. As proporções são descritivas: procedimentos, critérios e condições diferem entre os estudos. Clique numa linha para abrir a ficha.</p>
+    <div class="chart" id="chFig4"></div>
+  </div>
+  <div class="card panel u-mb">
+    <h3>Os <span id="mosN">484</span> sujeitos, um a um</h3>
     <p class="cap">Cada quadrado é um sujeito, agrupado por estudo. A cor diz o que aconteceu no teste, segundo a auditoria das fontes primárias. Estudos sem desfecho individual (Belo da Fonseca &amp; Haydu, 2023; Pessôa Neto, 2023) aparecem em cinza. Em Knaus (2021), os desfechos por rata foram consolidados com a autora em 19/11/2026.</p>
     <div class="mx-legend" id="mosLeg"></div>
     <div class="mosaic" id="mosaic"></div>
-    <p class="cap u-mt">Esta seção não apresenta uma taxa média de insight, porque os estudos contam unidades diferentes (sujeitos, testes, exposições ou subgrupos), em janelas diferentes (primeiro teste, reteste ou estudo inteiro), e classificam a topografia por critérios distintos. O mosaico mostra a distribuição dos desfechos sem somar valores que não são comparáveis.</p>
+    <p class="cap u-mt">Esta seção não apresenta uma taxa média de insight. Os estudos classificam a topografia por critérios distintos, em fases de teste diferentes; nas 18 publicações com contagens reconstituíveis, 33 de 73 soluções receberam a classificação de insight, número apenas descritivo. O mosaico mostra a distribuição dos desfechos sem somar valores que não são comparáveis.</p>
   </div>
   <div class="grid2">
-    <div class="card panel"><h3>Fluxo de seleção (PRISMA-ScR)</h3><p class="cap">Buscas em 2024 e 2026, mais consulta a especialistas e busca retroativa.</p><div id="prisma"></div></div>
-    <div class="card panel"><h3>Variedade terminológica</h3><p class="cap">Onze nomes em uso na literatura brasileira para o mesmo processo. Clique em cada termo para registrá-lo. A revisão sugere adotar recombinação de repertórios como descritor comum do procedimento e registrar os demais como palavras-chave.</p><div class="terms" id="terms"></div>
+    <div class="card panel"><h3>Fluxo de seleção (PRISMA-ScR)</h3><p class="cap">Figura 1 do manuscrito: buscas de julho e agosto de 2024 e de maio de 2026, consulta a especialistas e busca retroativa.</p><div id="prisma"></div></div>
+    <div class="card panel"><h3>Variedade terminológica</h3><p class="cap">Onze nomes em uso na literatura para o processo ou para o padrão de solução, que nem sempre enfatizam a mesma unidade de análise. Clique em cada termo para registrá-lo. A revisão adota recombinação de repertórios, tradução usual na literatura brasileira, e propõe tornar explícito o que cada termo designa.</p><div class="terms" id="terms"></div>
       <h3 class="u-mt">Agenda de pesquisa proposta pela revisão</h3>
       <ul class="agenda">
-        <li>Um descritor comum para o procedimento (recombinação de repertórios).</li>
-        <li>Protocolo de registro padronizado: análise quadro a quadro, critérios de topografia (latência, intervalo entre repertórios) definidos antes da coleta e observadores independentes.</li>
-        <li>Ambientes virtuais como procedimento de referência, replicável entre laboratórios.</li>
-        <li>Translação para contextos educacionais e clínicos.</li>
-        <li>Mais pluralidade de grupos e instituições, no Brasil e fora dele.</li>
+        <li>Distinguir três níveis: recombinação de repertórios (organização de relações já adquiridas numa configuração não treinada), resolução do problema (desfecho definido pelos critérios da tarefa) e insight (descrição da topografia da solução).</li>
+        <li>Padrão mínimo de relato: repertórios treinados e critérios de aquisição; sujeitos em cada condição, que adquiriram os repertórios e chegaram ao teste; resolução na primeira exposição e depois de reexposição, retreino ou ajuda, com numerador e denominador; critérios operacionais; duração dos testes, latências e organização das respostas, por sujeito e exposição.</li>
+        <li>Padronizar o relato, não os procedimentos: perguntas diferentes continuarão exigindo arranjos diferentes.</li>
+        <li><em>Signature testing</em> (Taylor et al., 2022): investigar padrões de desempenho, erros e limitações que distingam explicações concorrentes, em diferentes espécies e procedimentos.</li>
       </ul></div>
   </div>
 </section>
@@ -140,16 +144,51 @@
 
 <!-- ======================= APARATOS ======================= -->
 <section class="screen" id="s-aparatos" aria-label="Aparatos">
-  <div class="sech"><div><div class="kick">Panorama dos aparatos</div><h2>Aparatos experimentais dos 43 estudos</h2>
-    <p>Os equipamentos dos 43 estudos, agrupados por tipo de tarefa. Clique num artigo para ver o aparato em destaque, com as figuras do próprio artigo quando disponíveis.</p></div></div>
+  <div class="sech"><div><div class="kick">Panorama dos aparatos</div><h2>Aparatos experimentais dos 42 estudos</h2>
+    <p>Os equipamentos dos 42 estudos, agrupados nas cinco famílias de tarefas da Tabela 2 do artigo. Clique num artigo para ver o aparato em destaque, com as figuras do próprio artigo quando disponíveis.</p></div></div>
   <div class="famtabs" id="famtabs" role="tablist" aria-label="Tipos de aparato"></div>
   <div class="famintro panel" id="famintro"></div>
   <div class="gal" id="gal"></div>
 </section>
 <!-- ======================= TABELA 1 ======================= -->
+<section class="screen" id="s-procedimentos" aria-label="Procedimentos">
+  <div class="sech"><div><div class="kick">Procedimentos</div><h2>Onze tarefas, um mesmo princípio</h2>
+    <p>Repertórios treinados em separado e uma situação nova que exige combiná-los. Escolha uma tarefa para ver os estudos e jogar.</p></div></div>
+  <div id="procBox"></div>
+</section>
+
+<section class="screen" id="s-bonus" aria-label="Modos bônus">
+  <div class="sech"><div><div class="kick">Bônus</div><h2>Antes de 1983</h2>
+    <p>Modos extras sobre a história do problema, anteriores aos 42 estudos da revisão.</p></div></div>
+  <div id="bonusBox"></div>
+</section>
+
+<section class="screen" id="s-prehistoria" aria-label="Pré-história da recombinação de repertórios">
+  <div class="sech"><div><div class="kick">Pré-história · 1898–1984</div><h2>Do Köhler ao Epstein</h2>
+    <p>Antes de 1983, <b id="preN">36</b> momentos prepararam a pergunta da revisão: <b id="preEmp">25</b> estudos empíricos, com animais e com humanos, e <b id="preCon">11</b> marcos conceituais e históricos. Duas linhas de pesquisa correram em paralelo: uma investigou como a história de treino produz a solução; a outra, como os animais resolvem problemas novos sem treino explícito. Clique num momento para ver os dados e as referências.</p></div></div>
+  <div id="preBox"></div>
+</section>
+
+<section class="screen" id="s-kohler" aria-label="Köhler em Tenerife, em ordem cronológica">
+  <div class="sech"><div><button class="lnk back" data-go="bonus">← Bônus</button><div class="kick">Bônus · A origem do insight</div><h2>Köhler em Tenerife, dia a dia</h2>
+    <p>Köhler (1917) apresentou os testes agrupados por tipo de tarefa. Delage (2006) os reordenou por data e por chimpanzé. Nessa ordem, os problemas difíceis aparecem depois de problemas mais simples que treinaram cada parte da solução.</p></div></div>
+  <div id="khBox"></div>
+</section>
+
+<section class="screen" id="s-progresso" aria-label="Progresso">
+  <div class="sech"><div><div class="kick">Progresso</div><h2>Seu progresso</h2><p>Fica salvo apenas neste navegador.</p></div></div>
+  <div id="progBox"></div>
+  <div class="ptiles">
+    <button class="ptile panel" data-go="caderno"><span class="kick">Caderno</span><b><span id="ctNote">0</span> anotações</b><span>Uma por ficha lida</span></button>
+    <button class="ptile panel" data-go="desafios"><span class="kick">Desafios</span><b>5 eras</b><span>Três questões por era</span></button>
+    <button class="ptile panel" data-go="album"><span class="kick">Álbum</span><b><span id="ctAlb">0</span> figurinhas</b><span>Sujeitos com nome nos estudos</span></button>
+    <button class="ptile panel" data-go="conquistas"><span class="kick">Conquistas</span><b><span id="ctAch">0</span> conquistas</b><span>E os níveis, de calouro a Ultra Behaviorist</span></button>
+  </div>
+</section>
+
 <section class="screen" id="s-tabela" aria-label="Tabela 1">
-  <div class="sech"><div><div class="kick">Tabela 1 interativa</div><h2>Caracterização dos 43 estudos</h2>
-    <p>Valores de RP e insight como estão no manuscrito, lado a lado com o que a auditoria das fontes primárias encontrou. Clique numa linha para abrir a ficha.</p></div>
+  <div class="sech"><div><div class="kick">Tabela 1 interativa</div><h2>Caracterização dos 42 estudos</h2>
+    <p>RP e insight como estão na Tabela 1 da versão final do manuscrito, com a recodificação da Figura 4 (primeira exposição e em algum momento) e o que a auditoria das fontes primárias encontrou. Clique numa linha para abrir a ficha.</p></div>
     <button class="btn" id="btnCsv">⇩ Baixar CSV</button></div>
   <div class="filters">
     <label>Espécie<select id="tSp"><option value="">Todas</option></select></label>
@@ -158,7 +197,8 @@
     <label>Buscar<input id="tQ" type="search" size="20"></label>
   </div>
   <div class="t1wrap"><table class="t1" id="t1"></table></div>
-  <p class="cap u-mt">Nota do manuscrito. RP = resolução de problemas na primeira apresentação do teste (sujeitos com solução/sujeitos do grupo experimental). Insight = solução com topografia súbita e contínua, na mesma notação. nr = não reportado. <sup>a</sup> Estudos com dois ou mais experimentos; valores agregados dos grupos experimentais. <sup>b</sup> Quatro experimentos; valores consolidados com a autora em 19/11/2026 (101 ratas, 40 soluções, 32 com insight). A versão anterior do manuscrito traz N = 110, RP = 32/91 e insight não reportado. <sup>c</sup> Delineamento de grupo com tratamento estatístico; dados individuais não comparáveis à notação adotada.</p>
+  <p class="cap u-mt">Nota do manuscrito. N = sujeitos reportados por publicação (não necessariamente únicos); RP = resoluções do problema (numerador e denominador relativos à condição/fase indicada); Insight = classificação topográfica, quando quantificada. nr = não relatado: a fonte não fornece resultado específico sobre topografia de insight; nq = não quantificado: a fonte descreve ou discute a topografia, mas não fornece contagem ou proporção. NE = medidas não equivalentes à proporção de RP/insight; GE = grupo experimental; GC = controle; BL = linha de base; T1–T3 = apresentações sucessivas; qual. = classificação qualitativa. As proporções são apresentadas em termos de quantos resolveram/total de sujeitos (por exemplo, 1/3 indica 1 solução dentre 3 sujeitos). <sup>a</sup> Os desfechos apresentados podem referir-se somente a condições, sujeitos ou testes especificados, não ao N total. <sup>b</sup> Knaus (2021) reúne resultados de experimentos distintos; as contagens não formam uma única proporção comparável. <sup>c</sup> Belo da Fonseca e Haydu (2023) utilizaram medidas de problemas resolvidos e índice de recombinação, não equivalentes à proporção de sujeitos com uma solução única. <sup>d</sup> Em Silva Rodrigues et al. (2026), N = 8; três pombos completaram cinco problemas, totalizando 15 primeiras exposições.</p>
+  <p class="cap">Colunas 1ª exposição e Em algum momento: Figura 4 do manuscrito. Consideram apenas os sujeitos que receberam o treino de todos os repertórios pré-requisito e chegaram ao teste; a primeira exposição é o primeiro teste elegível após esse treino. Não se aplicam a Sturz et al. (2009), Knaus (2021), Belo da Fonseca e Haydu (2023), Pessôa Neto (2023) e Lottermann (2025), cujas unidades não permitem essa contagem.</p>
 </section>
 
 <!-- ======================= DESAFIOS ======================= -->
@@ -192,7 +232,7 @@
 
 <!-- ======================= REFERÊNCIAS ======================= -->
 <section class="screen" id="s-refs" aria-label="Referências">
-  <div class="sech"><div><div class="kick">Referências</div><h2>Os 43 estudos e as demais fontes</h2>
+  <div class="sech"><div><div class="kick">Referências</div><h2>Os 42 estudos e as demais fontes</h2>
     <p>Referências com estrela são os estudos incluídos na revisão, como corrigidas na auditoria bibliográfica.</p></div>
     <button class="btn" id="btnCopyRefs">⧉ Copiar todas</button></div>
   <div class="refs panel card" id="refs"></div>
@@ -207,7 +247,7 @@
 
 <footer>
   <div class="px">CRIACOM: CRIATIVIDADE &amp; COMPORTAMENTO · UNIVERSIDADE ESTADUAL DE LONDRINA</div>
-  <div><a id="hubFoot" href="#">Catálogo dos microjogos do CRIACOM</a> · Fontes Press Start 2P e VT323 (SIL Open Font License)</div>
+  <div><a id="hubFoot" href="#">Catálogo dos microjogos do CRIACOM</a> · Fontes Press Start 2P e VT323 (SIL Open Font License) · Figuras adaptadas do <a href="https://github.com/googlefonts/noto-emoji" target="_blank" rel="noopener">Noto Emoji</a> (Apache 2.0)</div>
 </footer>
 
 <div id="tip" role="tooltip"></div>
@@ -222,6 +262,7 @@
   </div>
   <article id="ficha" aria-live="polite"></article>
 </aside>
+<div id="game" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="gbox panel" id="gbox"></div></div>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="mbox panel" id="mbox"></div></div>
 
 <!-- Figuras dos artigos: lista em img/figuras.js (imagens na mesma pasta). Sem o arquivo, a galeria usa os esquemas. -->
